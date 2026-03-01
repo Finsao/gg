@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Message</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="header">
+    <img class="logo" src="/static/logo.png" alt="logo" />
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a class="active" href="/message">Message</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Send message</h1>
+
+    <form class="form" action="/message" method="POST">
+      <label>
+        Username
+        <input name="username" type="text" placeholder="your name" required />
+      </label>
+
+      <label>
+        Message
+        <textarea name="message" rows="5" placeholder="type message" required></textarea>
+      </label>
+
+      <button type="submit">Send</button>
+    </form>
+
+    <p class="hint">Після відправки дані підуть через UDP Socket сервер і збережуться у <code>storage/data.json</code>.</p>
+  </main>
+</body>
+</html>
